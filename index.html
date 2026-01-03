@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMK SV IPB - Forum Keluarga Mahasiswa Katolik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #8B1E1E;
+            --dark-red: #6B1515;
+            --cream: #FFFEF7;
+            --black: #0A0A0A;
+            --gray: #F5F5F5;
+            --gold: #C9A961;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar Minimalist */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 254, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 30, 30, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--red);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        /* Hero - Split Screen Modern */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 80px;
+        }
+
+        .hero-left {
+            padding: 8rem 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            background: var(--cream);
+        }
+
+        .hero-left::before {
+            content: '✝';
+            position: absolute;
+            font-size: 30rem;
+            color: rgba(139, 30, 30, 0.03);
+            top: 50%;
+            left: -5%;
+            transform: translateY(-50%);
+        }
+
+        .hero-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 2rem;
+            font-weight: 900;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(10, 10, 10, 0.7);
+            margin-bottom: 1rem;
+            max-width: 500px;
+        }
+
+        .hero-subtitle {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--red);
+            margin-bottom: 3rem;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: var(--red);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+
+        .hero-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 30, 30, 0.3);
+            color: white;
+        }
+
+        .hero-right {
+            background: linear-gradient(135deg, var(--red) 0%, var(--dark-red) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none"/><path d="M50 10 L90 50 L50 90 L10 50 Z" fill="white" opacity="0.03"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-image-content {
+            position: absolute;
+            bottom: 3rem;
+            left: 3rem;
+            right: 3rem;
+            color: white;
+        }
+
+        .hero-image-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Section Style */
+        section {
+            padding: 8rem 0;
+        }
+
+        .container-custom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-desc {
+            font-size: 1.2rem;
+            color: rgba(10, 10, 10, 0.6);
+            max-width: 600px;
+        }
+
+        /* Tentang - Cards Grid */
+        #tentang {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--red);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(10, 10, 10, 0.7);
+            margin-bottom: 2rem;
+        }
+
+        .value-cards {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            padding: 2rem;
+            background: var(--gray);
+            border-left: 4px solid var(--red);
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateX(10px);
+        }
+
+        .value-card i {
+            font-size: 2rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .value-card h5 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .value-card p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: rgba(10, 10, 10, 0.6);
+        }
+
+        /* Kegiatan - Modern Cards */
+        #kegiatan {
+            background: var(--black);
+            color: white;
+        }
+
+        #kegiatan .section-tag {
+            color: var(--gold);
+        }
+
+        #kegiatan .section-title {
+            color: white;
+        }
+
+        #kegiatan .section-desc {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .kegiatan-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .kegiatan-card {
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .kegiatan-card:hover {
+            background: var(--red);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .kegiatan-card.featured {
+            grid-row: span 2;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            border-color: var(--gold);
+        }
+
+        .kegiatan-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--black);
+        }
+
+        .kegiatan-card h4 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .kegiatan-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        .kegiatan-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+
+        /* Pengurus - Clean Grid */
+        #pengurus {
+            background: var(--cream);
+        }
+
+        .pengurus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pengurus-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border: 1px solid rgba(139, 30, 30, 0.1);
+        }
+
+        .pengurus-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(139, 30, 30, 0.15);
+            border-color: var(--red);
+        }
+
+        .pengurus-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+
+        .pengurus-card h5 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .pengurus-card p {
+            color: rgba(10, 10, 10, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Artikel - Magazine Premium */
+        #artikel {
+            background: white;
+        }
+
+        .artikel-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .artikel-featured {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .artikel-featured:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .artikel-image {
+            height: 450px;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artikel-image::before {
+            content: '✝';
+            position: absolute;
+            font-size: 25rem;
+            color: rgba(255, 255, 255, 0.08);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(15deg);
+        }
+
+        .artikel-content {
+            padding: 3rem;
+            background: white;
+        }
+
+        .artikel-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .artikel-featured h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .artikel-featured p {
+            color: rgba(10, 10, 10, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-link {
+            color: var(--red);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+
+        .read-link:hover {
+            gap: 1rem;
+        }
+
+        .artikel-list {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .artikel-small {
+            padding: 2rem;
+            background: var(--gray);
+            border-radius: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .artikel-small:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: translateX(-10px);
+        }
+
+        .artikel-small h5 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .artikel-small p {
+            color: rgba(10, 10, 10, 0.6);
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '✝';
+            position: absolute;
+            font-size: 40rem;
+            color: rgba(255, 255, 255, 0.03);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .cta-content h2 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 3rem;
+            background: white;
+            color: var(--red);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            color: var(--red);
+        }
+
+        /* Kontak */
+        #kontak {
+            background: var(--cream);
+        }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .kontak-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .kontak-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(139, 30, 30, 0.15);
+        }
+
+        .kontak-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .kontak-card:hover .kontak-icon {
+            background: var(--dark-red);
+            transform: rotate(360deg);
+        }
+
+        .kontak-card h5 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .kontak-card a {
+            color: var(--black);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .kontak-card:hover a {
+            color: var(--red);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h4 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-left, .hero-right {
+                min-height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .about-grid,
+            .kegiatan-grid,
+            .pengurus-grid,
+            .artikel-grid,
+            .kontak-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .kegiatan-card.featured {
+                grid-row: span 1;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-left {
+                padding: 4rem 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container-custom {
+                padding: 0 2rem;
+            }
+            
+            section {
+                padding: 5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">✝ KMK SV IPB</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kegiatan">Kegiatan</a></li>
+                <li><a href="#pengurus">Pengurus</a></li>
+                <li><a href="#artikel">Artikel</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <div class="hero-tag">SEKOLAH VOKASI IPB</div>
+            <h1>Forum<br>Keluarga<br>Mahasiswa<br>Katolik</h1>
+            <p class="hero-desc">Kami adalah keluarga rohani yang mendampingi perjalanan iman mahasiswa di tengah kehidupan kampus.</p>
+            <p class="hero-subtitle">Bertumbuh dalam iman, belajar dalam kebersamaan</p>
+            <a href="#kegiatan" class="hero-btn">
+                Jelajahi Kegiatan
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="hero-right">
+            <div class="hero-image-content">
+                <h3>Komunitas Iman Mahasiswa</h3>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>150+</h4>
+                        <p>Anggota Aktif</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10+</h4>
+                        <p>Kegiatan per Bulan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang">
+        <div class="container-custom">
+            <div class="section-header">
+                <div class="section-tag">TENTANG KAMI</div>
+                <h2 class="section-title">Keluarga Mahasiswa Katolik</h2>
+                <p class="section-desc">Wadah bertumbuh dalam iman dan membangun kebersamaan di lingkungan Sekolah Vokasi IPB University</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>Siapa Kami?</h3>
+                    <p>Forum Keluarga Mahasiswa Katolik (KMK) SV IPB adalah komunitas mahasiswa Katolik yang hadir sebagai keluarga rohani di kampus. Kami menjadi wadah untuk saling mendukung, berbagi iman, dan bertumbuh bersama.</p>
+                    <p>Melalui berbagai kegiatan liturgi, pendalaman iman, dan pelayanan sosial, kami berupaya mewujudkan nilai-nilai Injil dalam kehidupan sehari-hari sebagai mahasiswa.</p>
+                </div>
+
+                <div class="value-cards">
+                    <div class="value-card">
+                        <i class="fas fa-heart"></i>
+                        <h5>Kekeluargaan</h5>
+                        <p>Membangun komunitas yang saling mendukung, peduli, dan menguatkan satu sama lain</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fas fa-praying-hands"></i>
+                        <h5>Kerohanian</h5>
+                        <p>Mendalami iman melalui liturgi, doa, dan pendalaman Kitab Suci bersama</p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fas fa-hands-helping"></i>
+                        <h5>Pelayanan</h5>
+                        <p>Mewujudkan kasih Kristiani melalui aksi sosial dan kepedulian nyata</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kegiatan -->
+    <section id="kegiatan">
+        <div class="container-custom">
+            <div class="section-header">
+                <div class="section-tag">KEGIATAN KAMI</div>
+                <h2 class="section-title">Aktivitas Rohani & Kebersamaan</h2>
+                <p class="section-desc">Berbagai kegiatan yang kami laksanakan untuk pertumbuhan iman dan persaudaraan</p>
+            </div>
+
+            <div class="kegiatan-grid">
+                <div class="kegiatan-card featured">
+                    <div class="kegiatan-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h4>Misa Mahasiswa</h4>
+                    <p>Perayaan Ekaristi rutin sebagai pusat kehidupan rohani. Bersama-sama kita merayakan iman, memperkuat persaudaraan, dan menemukan kekuatan dalam Kristus untuk menghadapi tantangan perkuliahan.</p>
+                    <span class="kegiatan-badge">Setiap Minggu • 17.00 WIB</span>
+                </div>
+
+                <div class="kegiatan-card">
+                    <div class="kegiatan-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4>Pendalaman Iman</h4>
+                    <p>Sharing Kitab Suci, katekese, dan diskusi rohani untuk memperdalam pemahaman iman Katolik</p>
+                </div>
+
+                <div class="kegiatan-card">
+                    <div class="kegiatan-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Aksi Sosial</h4>
+                    <p>Pelayanan kepada sesama melalui berbagai kegiatan sosial dan bakti kepada masyarakat</p>
+                </div>
+
+                <div class="kegiatan-card">
+                    <div class="kegiatan-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Retret & Rekoleksi</h4>
+                    <p>Kegiatan kekeluargaan untuk memperdalam spiritualitas dan mempererat persaudaraan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengurus -->
+    <section id="pengurus">
+        <div class="container-custom">
+            <div class="section-header">
+                <div class="section-tag">TIM KAMI</div>
+                <h2 class="section-title">Struktur Pengurus</h2>
+                <p class="section-desc">Tim yang melayani dengan dedikasi untuk koordinasi kegiatan KMK</p>
+            </div>
+
+            <div class="pengurus-grid">
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h5>Ketua</h5>
+                    <p>Koordinator Utama Kegiatan</p>
+                </div>
+
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-clipboard"></i>
+                    </div>
+                    <h5>Sekretaris</h5>
+                    <p>Administrasi & Dokumentasi</p>
+                </div>
+
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h5>Bendahara</h5>
+                    <p>Pengelolaan Keuangan</p>
+                </div>
+
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h5>Seksi Liturgi</h5>
+                    <p>Perayaan Ekaristi & Ibadat</p>
+                </div>
+
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <h5>Seksi Kerohanian</h5>
+                    <p>Pendalaman Iman & Retret</p>
+                </div>
+
+                <div class="pengurus-card">
+                    <div class="pengurus-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h5>Seksi Sosial</h5>
+                    <p>Aksi Sosial & Pelayanan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artikel -->
+    <section id="artikel">
+        <div class="container-custom">
+            <div class="section-header">
+                <div class="section-tag">ARTIKEL & RENUNGAN</div>
+                <h2 class="section-title">Bacaan Rohani</h2>
+                <p class="section-desc">Refleksi dan tulisan dari komunitas kami untuk menginspirasi perjalanan iman</p>
+            </div>
+
+            <div class="artikel-grid">
+                <div class="artikel-featured">
+                    <div class="artikel-image"></div>
+                    <div class="artikel-content">
+                        <div class="artikel-date">15 Desember 2024</div>
+                        <h3>Bersyukur di Tengah Kesibukan Kampus</h3>
+                        <p>Bagaimana kita dapat menemukan Tuhan di tengah padatnya kehidupan perkuliahan? Refleksi tentang makna syukur dalam keseharian mahasiswa yang penuh tantangan dan pembelajaran. Menemukan momen-momen kasih Tuhan dalam hal-hal sederhana di kampus.</p>
+                        <a href="#" class="read-link">
+                            Baca Selengkapnya
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="artikel-list">
+                    <div class="artikel-small">
+                        <div class="artikel-date">10 Desember 2024</div>
+                        <h5>Makna Advent: Menanti dengan Penuh Harap</h5>
+                        <p>Refleksi masa Advent sebagai persiapan menyambut Natal dengan hati yang siap dan penuh harapan...</p>
+                        <a href="#" class="read-link">
+                            Baca <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="artikel-small">
+                        <div class="artikel-date">5 Desember 2024</div>
+                        <h5>Pelayanan: Wujud Nyata Kasih Kristiani</h5>
+                        <p>Pengalaman melayani di kegiatan sosial KMK dan pelajaran iman yang didapat dari berbagi kepada sesama...</p>
+                        <a href="#" class="read-link">
+                            Baca <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="artikel-small">
+                        <div class="artikel-date">1 Desember 2024</div>
+                        <h5>Doa: Napas Kehidupan Mahasiswa</h5>
+                        <p>Menemukan kekuatan dalam doa di tengah tekanan akademis dan tantangan hidup sebagai mahasiswa...</p>
+                        <a href="#" class="read-link">
+                            Baca <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Bergabunglah dengan<br>Keluarga Kami</h2>
+            <p>Mari bertumbuh bersama dalam iman dan kebersamaan</p>
+            <a href="#kontak" class="cta-btn">
+                Hubungi Kami
+                <i class="fas fa-paper-plane"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+        <div class="container-custom">
+            <div class="section-header">
+                <div class="section-tag">HUBUNGI KAMI</div>
+                <h2 class="section-title">Mari Terhubung</h2>
+                <p class="section-desc">Jangan ragu untuk menghubungi kami untuk informasi lebih lanjut</p>
+            </div>
+
+            <div class="kontak-grid">
+                <div class="kontak-card">
+                    <div class="kontak-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h5>Instagram</h5>
+                    <a href="#">@kmk_svipb</a>
+                </div>
+
+                <div class="kontak-card">
+                    <div class="kontak-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h5>WhatsApp</h5>
+                    <a href="#">+62 812-3456-7890</a>
+                </div>
+
+                <div class="kontak-card">
+                    <div class="kontak-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h5>Lokasi Misa</h5>
+                    <p>Gereja Katolik<br>St. Albertus Bogor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container-custom">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h4>✝ KMK SV IPB</h4>
+                    <p>Forum Keluarga Mahasiswa Katolik<br>Sekolah Vokasi IPB University</p>
+                    <p style="margin-top: 1rem;">Bertumbuh dalam iman, belajar dalam kebersamaan</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Menu</h5>
+                    <a href="#tentang">Tentang Kami</a>
+                    <a href="#kegiatan">Kegiatan</a>
+                    <a href="#pengurus">Pengurus</a>
+                    <a href="#artikel">Artikel</a>
+                    <a href="#kontak">Kontak</a>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Kegiatan</h5>
+                    <a href="#">Misa Mahasiswa</a>
+                    <a href="#">Pendalaman Iman</a>
+                    <a href="#">Aksi Sosial</a>
+                    <a href="#">Retret & Rekoleksi</a>
+                </div>
+
+                <div class="footer-links">
+                    <h5>Kontak</h5>
+                    <a href="#">kmk@apps.ipb.ac.id</a>
+                    <a href="#">+62 812-3456-7890</a>
+                    <a href="#">Instagram: @kmk_svipb</a>
+                    <a href="#">Dramaga, Bogor</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Forum Keluarga Mahasiswa Katolik SV IPB. Dibuat dengan iman dan dedikasi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active nav on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.value-card, .kegiatan-card, .pengurus-card, .artikel-small, .kontak-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
